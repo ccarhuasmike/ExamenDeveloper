@@ -5,25 +5,24 @@ namespace ExamenDeveloper.Utils
     
     public class MoneyParts
     {
-        // Denominaciones en céntimos para evitar errores de precisión decimal
-        private static readonly int[] Denominations =
-        {
-            5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000
-        };
+        private static readonly int[] Denominations = new int[]
+          {
+        5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000
+          };
 
+        // Método principal que recibe el monto como string y devuelve todas las combinaciones posibles
         public List<List<decimal>> build(string amount)
         {
             if (string.IsNullOrWhiteSpace(amount))
                 return new List<List<decimal>>();
 
-            // Acepta tanto "10.50" como "10,50"
+            // Permite tanto "10.50" como "10,50"
             amount = amount.Trim().Replace(',', '.');
             if (!decimal.TryParse(amount, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal parsed))
                 return new List<List<decimal>>();
             if (parsed < 0)
                 return new List<List<decimal>>();
 
-            // Convertimos a céntimos para cálculo exacto
             int target = (int)Math.Round(parsed * 100m, MidpointRounding.AwayFromZero);
 
             var resultsInCents = new List<List<int>>();
@@ -37,6 +36,7 @@ namespace ExamenDeveloper.Utils
                 .ToList();
         }
 
+        // Algoritmo recursivo para generar combinaciones
         private void GenerateCombinations(int remaining, int startIndex, List<int> current, List<List<int>> results)
         {
             if (remaining == 0)
@@ -51,7 +51,7 @@ namespace ExamenDeveloper.Utils
                 if (d > remaining) break;
 
                 current.Add(d);
-                GenerateCombinations(remaining - d, i, current, results); // i permite repetir denominación
+                GenerateCombinations(remaining - d, i, current, results); // Permite repetir denominación
                 current.RemoveAt(current.Count - 1);
             }
         }

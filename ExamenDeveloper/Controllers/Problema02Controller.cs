@@ -16,16 +16,11 @@ namespace ExamenDeveloper.Controllers
             try
             {
                 var result = new OrderRange().build(input);
-
-                // Formato de salida:
-                // {
-                //   "odd": [1,5],
-                //   "even": [2,4]
-                // }
+                
                 return Ok(new
                 {
-                    odd = result.Odd,
-                    even = result.Even
+                    pares = result.Pares,
+                    impares = result.Impares
                 });
             }
             catch

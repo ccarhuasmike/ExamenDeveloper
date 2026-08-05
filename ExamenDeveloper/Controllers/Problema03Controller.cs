@@ -23,12 +23,19 @@ namespace ExamenDeveloper.Controllers
                 var service = new MoneyParts();
                 var combinations = service.build(input);
 
-                return Ok(new
-                {
-                    input,
-                    totalCombinations = combinations.Count,
-                    combinations
-                });
+
+
+
+                // Serializar el objeto a JSON
+                var json = System.Text.Json.JsonSerializer.Serialize(combinations);
+
+                // Convertir a bytes
+                var bytes = System.Text.Encoding.UTF8.GetBytes(json);
+
+                // Devolver como archivo descargable
+                return File(bytes, "application/json", $"combinaciones_{input.Replace('.', '_')}.json");
+
+
             }
             catch
             {
