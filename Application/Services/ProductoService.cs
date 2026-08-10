@@ -1,9 +1,14 @@
-﻿using ExamenDeveloper.Application.DTOs;
-using ExamenDeveloper.Application.Interfaces;
-using ExamenDeveloper.Domain.Entities;
-using ExamenDeveloper.Infrastructure.Repositories;
+﻿using Application.DTOs;
+using Application.Interfaces;
+using Domain.Entities;
 
-namespace ExamenDeveloper.Application.Services
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Application.Services
 {
     public class ProductoService : IProductoService
     {

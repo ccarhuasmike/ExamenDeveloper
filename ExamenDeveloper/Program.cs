@@ -1,11 +1,11 @@
-using ExamenDeveloper.Application.DTOs;
-using ExamenDeveloper.Application.Interfaces;
-using ExamenDeveloper.Application.Services;
-using ExamenDeveloper.Application.Validators;
-using ExamenDeveloper.Infrastructure.Data;
-using ExamenDeveloper.Infrastructure.Repositories;
+using Application.Interfaces;
+using Application.Services;
+using Application.Validators;
+
 using FluentValidation;
 using FluentValidation.AspNetCore;
+using Infrastructure.Data;
+using Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 

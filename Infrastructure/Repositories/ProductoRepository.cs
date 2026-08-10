@@ -1,10 +1,16 @@
-﻿using Dapper;
-using ExamenDeveloper.Application.DTOs;
-using ExamenDeveloper.Domain.Entities;
-using ExamenDeveloper.Infrastructure.Data;
+﻿using Application.DTOs;
+using Application.Interfaces;
+using Dapper;
+using Domain.Entities;
+using Infrastructure.Data;
+using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace ExamenDeveloper.Infrastructure.Repositories
+namespace Infrastructure.Repositories
 {
     public class ProductoRepository : IProductoRepository
     {

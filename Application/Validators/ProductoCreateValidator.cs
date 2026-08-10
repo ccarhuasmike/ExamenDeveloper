@@ -1,10 +1,13 @@
-﻿using ExamenDeveloper.Application.DTOs;
+﻿using Application.DTOs;
 using FluentValidation;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace ExamenDeveloper.Application.Validators
+namespace Application.Validators
 {
-  
-
     public class ProductoCreateValidator : AbstractValidator<ProductoCreateDto>
     {
         public ProductoCreateValidator()
@@ -20,5 +23,4 @@ namespace ExamenDeveloper.Application.Validators
                 .GreaterThanOrEqualTo(0).WithMessage("El stock no puede ser negativo.");
         }
     }
-
 }

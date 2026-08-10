@@ -1,9 +1,13 @@
-﻿using ExamenDeveloper.Application.DTOs;
+﻿using Application.DTOs;
 using FluentValidation;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace ExamenDeveloper.Application.Validators
+namespace Application.Validators
 {
-
     public class ProductoUpdateValidator : AbstractValidator<ProductoUpdateDto>
     {
         public ProductoUpdateValidator()
